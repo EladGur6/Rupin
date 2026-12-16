@@ -1,31 +1,221 @@
+
+/* ========================================
+   ALONCHIK - Shared Design System
+   ======================================== */
+
+/* פלטת הצבעים של המערכת */
+
+:root {
+    --primary: #293A32;
+    --olive: #91A17A;
+    --background: #F5F3ED;
+    --cream: #FFFDFA;
+    --caramel: #C79E79;
+    --blue: #8EAFC0;
+    --light-blue: #E5EFF5;
+    --light-olive: #E6E8DA;
+    --light-caramel: #F4E9DC;
+    --text: #344337;
+    --muted: #777D72;
+    --gold: #D9C49A;
+    --sidebar-active: #4A5D4B;
+}
+
+/* הגדרות כלליות */
+
+* {
+    box-sizing: border-box;
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    direction: rtl;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    text-align: right;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* מבנה המערכת */
+
+.app-container {
+    display: flex;
+    direction: rtl;
+    min-height: 100vh;
+}
+
+/* תפריט ניווט צדדי */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    flex-shrink: 0;
+    background-color: var(--primary);
+    color: var(--cream);
+    padding: 25px 15px;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+/* לוגו ומיתוג */
+
+.brand {
+    text-align: center;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid #49574D;
+    margin-bottom: 25px;
+}
+
+.brand-logo {
+    width: 75px;
+    height: 65px;
+    margin-bottom: 8px;
+}
+
+.brand h2 {
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin: 5px 0 10px;
+    color: var(--cream);
+}
+
+.brand span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B5C0B4;
+}
+
+/* כותרת התפריט */
+
+.menu-title {
+    font-size: 12px;
+    color: #AAB8AB;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+/* כפתורי הניווט */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 15px;
+    border-radius: 9px;
+    color: #F3F2ED;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: #C0C9BF;
+}
+
+.nav-item:hover {
+    background-color: #3D5043;
+    color: #FFFFFF;
+}
+
+.nav-item.active {
+    background-color: var(--sidebar-active);
+    font-weight: bold;
+}
+
+.nav-item.active i {
+    color: var(--gold);
+}
+
+/* אזור התוכן המרכזי */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
+    background-color: var(--background);
+}
+
+/* כפתורים משותפים */
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--sidebar-active);
+}
+
+/* התאמה למסכים קטנים */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand h2,
+    .brand span,
+    .menu-title,
+    .nav-item span {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
+.sidebar .navigation a.nav-item {
+    color: #E5E8DF;
+    text-decoration: none;
+}
+
+.sidebar .navigation a.nav-item:hover {
+    color: #FFFFFF;
+}
+
+.sidebar .navigation a.nav-item.active {
+    color: #FFFFFF;
 }

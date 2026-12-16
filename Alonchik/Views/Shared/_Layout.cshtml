@@ -1,50 +1,136 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebApplication1</title>
+
+    <title>@ViewData["Title"] - ALONCHIK</title>
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/WebApplication1.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebApplication1</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+
+    <div class="app-container">
+
+        <!-- תפריט ניווט -->
+        <aside class="sidebar">
+
+            <!-- לוגו -->
+            <div class="brand">
+
+                <svg viewBox="0 0 60 50" class="brand-logo">
+
+                    <path d="M10 42 L29 5 L48 42 M18 28 H40"
+                          stroke="#D9C49A"
+                          stroke-width="3"
+                          fill="none"
+                          stroke-linecap="round" />
+
+                    <path d="M29 22 Q43 7 51 13 Q45 26 29 22"
+                          fill="#A4B68B" />
+
+                    <path d="M2 17 H19 M1 22 H12"
+                          stroke="#A4C7DB"
+                          stroke-width="2"
+                          stroke-linecap="round" />
+
+                </svg>
+
+                <h2>ALONCHIK</h2>
+                <span>BUSINESS STUDIO</span>
+
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+            <div class="menu-title">תפריט ראשי</div>
+
+            <nav class="navigation">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>בית</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-message"></i>
+                    <span>פניות</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>לקוחות</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-wrench"></i>
+                    <span>תקלות</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>הזמנות</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-box"></i>
+                    <span>קטלוג</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>אנליטיקות</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-star"></i>
+                    <span>דירוגים</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>הגדרות</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- תוכן המסך המשתנה -->
+        <main class="main-content">
+
             @RenderBody()
+
         </main>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebApplication1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>
