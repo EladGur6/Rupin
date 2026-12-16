@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = "אודות";
+}
+
+<link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+
+<div class="about-page" dir="rtl">
+    <header class="hero">
+      <img src="~/images/alonchik-logo.jpg" alt="לוגו אלונצ'יק">
+      <h1>אלונצ'יק</h1>
+      <p>שירות למיזוג אוויר ומוצרי חשמל · שמן זית מרמת הגולן</p>
+      <div class="since">מאז 2017 · 🇮🇱 ישראל ואוסטרליה 🇦🇺</div>
+    </header>
+
+    <nav>
+      <a href="#about">אודות</a>
+      <a href="#ac">מיזוג אוויר</a>
+      <a href="#area">מגיעים אליי?</a>
+      <a href="#appliances">מוצרי חשמל</a>
+      <a href="#oil">שמן זית</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+
+    <div class="about-main">
+      <section class="about-card" id="about">
+        <h2>מי אנחנו</h2>
+        <p>
+          אלונצ'יק הוא עסק בהובלת אלון הדלנד, שפועל משנת 2017 ומביא ניסיון בינלאומי בתחום המיזוג, בישראל ובאוסטרליה.
+          העסק מספק פתרונות מיזוג אוויר ושירות למוצרי חשמל ביתיים באזור קריית אונו, גני תקווה והסביבה,
+          ובנוסף משווק שמן זית כתית מעולה מרמת הגולן.
+        </p>
+      </section>
+
+      <section class="about-card blue" id="ac">
+        <h2>❄️ פתרונות מיזוג אוויר</h2>
+        <div class="intl">🇮🇱🇦🇺 ניסיון בינלאומי בתחום המיזוג, ועבודה לפי תו תקן בינלאומי בארץ ובאוסטרליה</div>
+        <ul class="checks">
+          <li>צוות טכנאים למענה מהיר</li>
+          <li>צוות להתקנות מיזוג, עם ידע וניסיון</li>
+          <li>פתרון תקלות במזגני אינוורטר</li>
+          <li>פתרונות במיזוג VRF</li>
+          <li>ביטוחי שירות שנתיים לכל סוגי המזגנים</li>
+          <li>טיפולים למזגנים אחרי כל עונת קיץ</li>
+          <li>חלקי חילוף לכל סוגי המזגנים בארץ</li>
+          <li>שירות למזגנים עיליים ומיני מרכזיים מכל החברות</li>
+        </ul>
+      </section>
+
+      <section class="about-card blue" id="area">
+        <h2>📍 האם אלון מגיע אליי?</h2>
+        <p style="margin-bottom:12px">הקלידו את שם העיר שלכם ובדקו אם היא באזור השירות.</p>
+        <div class="area-check">
+          <input id="cityInput" list="cityList" onkeydown="if(event.key==='Enter'){checkArea();}" placeholder="לדוגמה: קריית אונו" autocomplete="off">
+          <datalist id="cityList"></datalist>
+          <button type="button" onclick="checkArea()">בדוק</button>
+        </div>
+        <div id="areaResult" class="area-result"></div>
+      </section>
+
+      <section class="about-card blue" id="appliances">
+        <h2>🔧 שירות למוצרי חשמל</h2>
+        <div class="grid">
+          <div class="tile"><span>❄️</span>מזגנים</div>
+          <div class="tile"><span>🧊</span>מקררים</div>
+          <div class="tile"><span>🫧</span>מכונות כביסה</div>
+          <div class="tile"><span>🌀</span>מייבשים</div>
+          <div class="tile"><span>🔥</span>תנורים</div>
+          <div class="tile"><span>🍽️</span>מדיחי כלים</div>
+        </div>
+        <p style="margin-top:14px">תיקונים ותחזוקה, באזור קריית אונו, גני תקווה והסביבה.</p>
+      </section>
+
+      <section class="about-card green" id="oil">
+        <h2>🫒 שמן זית רמת הגולן</h2>
+        <div class="product">
+          <img src="~/images/olive-oil.jpg" alt="פח שמן זית אלונצ'יק 2 ליטר">
+          <div class="details">
+            <h3>שמן זית כתית מעולה – 2 ליטר</h3>
+            <ul>
+              <li>100% זיתים ישראליים, בצירה מוקפדת</li>
+              <li>כבישה קרה</li>
+              <li>טעם טבעי עשיר</li>
+              <li>ללא חומרים משמרים</li>
+              <li>כשר</li>
+            </ul>
+            <div class="price">122 ₪ <small>לפח 2 ליטר</small></div>
+            <a class="about-btn btn-wa" style="display:block"
+               href="https://wa.me/972532845121?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A9%D7%9E%D7%9F%20%D7%96%D7%99%D7%AA">
+              🛒 להזמנת שמן זית בוואטסאפ
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-card" id="contact">
+        <h2>פרטי קשר</h2>
+        <div class="info-row"><b>איש קשר:</b> אלון הדלנד</div>
+        <div class="info-row"><b>טלפון:</b> 053-2845121 / 050-3337457</div>
+        <div class="info-row"><b>כתובת:</b> א.ד. גורדון 12, קריית אונו</div>
+        <div class="info-row"><b>אזור שירות:</b> קריית אונו, גני תקווה והסביבה</div>
+        <div class="buttons">
+          <a class="about-btn btn-call" href="tel:0532845121">📞 התקשרו עכשיו</a>
+          <a class="about-btn btn-wa" href="https://wa.me/972532845121">💬 וואטסאפ</a>
+          <a class="about-btn btn-fb" href="https://www.facebook.com/p/%D7%90%D7%9C%D7%95%D7%A0%D7%A6%D7%99%D7%A7-%D7%A9%D7%A8%D7%95%D7%AA-%D7%9C%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%A9%D7%9E%D7%9C-%D7%95%D7%9E%D7%99%D7%96%D7%95%D7%92-100063053029837/">👍 פייסבוק</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="about-footer">אלונצ'יק בע"מ · ח.פ 514646470</div>
+</div>
+
+@section Scripts {
+    <script src="~/js/about.js" asp-append-version="true"></script>
+}
