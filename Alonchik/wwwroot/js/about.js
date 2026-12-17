@@ -1,71 +1,245 @@
-/* ===== פיצ'ר: "האם אלון מגיע אליי?" =====
-   בסיס נתונים – טבלת ServiceAreas (area_id, city_name, is_served).
-   באב־טיפוס הטבלה מדומה כמערך. במערכת האמיתית הרשימה נשלפת מהשרת
-   בשאילתה אחת:  SELECT city_name, is_served FROM ServiceAreas;
-   (רשימת הערים היא נתוני דוגמה – יש לאמת מול אלון)            */
-const ServiceAreas = [
-  { area_id: 1, city_name: "קריית אונו",  is_served: true  },
-  { area_id: 2, city_name: "גני תקווה",   is_served: true  },
-  { area_id: 3, city_name: "סביון",       is_served: true  },
-  { area_id: 4, city_name: "יהוד",        is_served: true  },
-  { area_id: 5, city_name: "אור יהודה",   is_served: true  },
-  { area_id: 6, city_name: "פתח תקווה",   is_served: true  },
-  { area_id: 7, city_name: "גבעת שמואל",  is_served: true  },
-  { area_id: 8, city_name: "רמת גן",      is_served: true  },
-  { area_id: 9, city_name: "חיפה",        is_served: false }
+"use strict";
+
+const serviceCities = [
+    "קריית אונו",
+    "גני תקווה",
+    "סביון",
+    "יהוד",
+    "אור יהודה",
+    "פתח תקווה",
+    "גבעת שמואל",
+    "רמת גן"
 ];
 
-/* שליפת הנתונים בטעינת העמוד (מדמה קריאה לשרת) */
-function loadServiceAreas() {
-  return Promise.resolve(ServiceAreas);
+const cityAliases = [
+    ["קרית אונו", "קריית אונו"],
+    ["גני תקוה", "גני תקווה"],
+    ["פתח תקוה", "פתח תקווה"]
+];
+
+const whatsappBase = "https://wa.me/972532845121";
+
+const form = document.getElementById("areaForm");
+const input = document.getElementById("cityInput");
+const toggle = document.getElementById("cityToggle");
+const options = document.getElementById("cityOptions");
+const result = document.getElementById("areaResult");
+const actions = document.getElementById("areaActions");
+const whatsapp = document.getElementById("areaWhatsapp");
+const inquiry = document.getElementById("areaInquiry");
+const inquiryWhatsapp = document.getElementById("areaInquiryWhatsapp");
+const map = document.getElementById("serviceMap");
+const mapCaption = document.getElementById("mapCaption");
+
+const initialMapUrl = map.src;
+const initialMapTitle = map.title;
+const initialMapCaption = mapCaption.textContent;
+
+function normalizeCity(value) {
+    return value.trim().replace(/[\s\-־–]+/g, " ");
 }
 
-let cities = [];
-loadServiceAreas().then(list => {
-  cities = list;
-  document.getElementById("cityList").innerHTML =
-    list.map(r => `<option value="${r.city_name}">`).join("");
+const cityByName = new Map(
+    serviceCities.map((city) => [normalizeCity(city), city])
+);
+
+for (const [alias, city] of cityAliases) {
+    cityByName.set(normalizeCity(alias), city);
+}
+
+function closeOptions() {
+    options.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+}
+
+function openOptions(query = "") {
+    const search = normalizeCity(query);
+    const matches = new Set();
+
+    for (const [name, city] of cityByName) {
+        if (name.includes(search)) {
+            matches.add(city);
+        }
+    }
+
+    options.replaceChildren();
+
+    for (const city of matches) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = city;
+        button.addEventListener("click", () => {
+            input.value = city;
+            input.focus();
+            form.requestSubmit();
+        });
+
+        item.append(button);
+        options.append(item);
+    }
+
+    if (matches.size === 0) {
+        const item = document.createElement("li");
+        item.className = "city-no-match";
+        item.textContent = "אין התאמה ברשימה. לחצו על בדקו כדי לברר עם אלון.";
+        options.append(item);
+    }
+
+    options.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+}
+
+function clearResult() {
+    result.textContent = "";
+    result.classList.remove("is-served");
+
+    actions.hidden = true;
+    whatsapp.removeAttribute("href");
+
+    inquiry.hidden = true;
+    inquiryWhatsapp.removeAttribute("href");
+}
+
+function resetMap() {
+    if (map.src !== initialMapUrl) {
+        map.src = initialMapUrl;
+    }
+
+    map.title = initialMapTitle;
+    mapCaption.textContent = initialMapCaption;
+}
+
+function updateMap(city) {
+    const query = encodeURIComponent(`${city}, ישראל`);
+    const url = `https://maps.google.com/maps?q=${query}&z=14&output=embed`;
+
+    if (map.src !== url) {
+        map.src = url;
+    }
+
+    map.title = `מפת ${city}`;
+    mapCaption.textContent = `מיקום במפה: ${city}`;
+}
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    closeOptions();
+    clearResult();
+
+    const enteredCity = normalizeCity(input.value);
+
+    if (!enteredCity) {
+        resetMap();
+        input.focus();
+        return;
+    }
+
+    const city = cityByName.get(enteredCity);
+
+    if (!city) {
+        resetMap();
+
+        result.textContent =
+            `לא מצאנו את "${enteredCity}" ברשימת אזורי השירות. אפשר לברר ישירות עם אלון.`;
+
+        const message =
+            `היי אלון, אשמח לדעת אם אתה מגיע ליישוב ${enteredCity} לצורך תיקון.`;
+
+        inquiryWhatsapp.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
+        inquiry.hidden = false;
+        return;
+    }
+
+    input.value = city;
+    result.textContent =
+        `אלון נותן שירות ביישוב ${city}. אפשר להתקשר או לשלוח בקשה לתיקון.`;
+    result.classList.add("is-served");
+
+    const message = [
+        "היי אלון, אשמח להזמין תיקון.",
+        `יישוב: ${city}`,
+        "סוג המכשיר: ",
+        "תיאור התקלה: ",
+        "מתי אפשר לתאם הגעה?"
+    ].join("\n");
+
+    whatsapp.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
+    actions.hidden = false;
+    updateMap(city);
 });
 
-/* נרמול טקסט: מתעלם מרווחים, מקפים, גרשיים ו"קרית"/"קריית" */
-function normalize(s) {
-  return s.trim()
-    .replace(/קרית/g, "קריית")
-    .replace(/["'״׳\-\s]/g, "");
-}
+input.addEventListener("input", () => {
+    clearResult();
+    resetMap();
 
-/* בדיקה בצד הלקוח והצגת תוצאה */
-function checkArea() {
-  const input = document.getElementById("cityInput").value;
-  const box = document.getElementById("areaResult");
+    if (input.value.trim()) {
+        openOptions(input.value);
+    } else {
+        closeOptions();
+    }
+});
 
-  if (!input.trim()) {
-    box.className = "area-result empty";
-    box.innerHTML = "נא להקליד שם עיר 🙂";
-    return;
-  }
+toggle.addEventListener("click", () => {
+    if (options.hidden) {
+        openOptions();
+        options.querySelector("button")?.focus();
+    } else {
+        closeOptions();
+        input.focus();
+    }
+});
 
-  const found = cities.find(r => normalize(r.city_name) === normalize(input));
-  const servedList = cities.filter(r => r.is_served).map(r => r.city_name).join(", ");
+input.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown") {
+        return;
+    }
 
-  if (found && found.is_served) {
-    box.className = "area-result yes";
-    box.innerHTML = `
-      <div class="big">✅ אלון מגיע אליך ל${found.city_name}!</div>
-      <div>אפשר ליצור קשר עכשיו:</div>
-      <div class="buttons">
-        <a class="about-btn btn-call" href="tel:0532845121">📞 התקשרו</a>
-        <a class="about-btn btn-wa" href="https://wa.me/972532845121">💬 וואטסאפ</a>
-      </div>`;
-  } else if (found && !found.is_served) {
-    box.className = "area-result no";
-    box.innerHTML = `
-      <div class="big">❌ אלון לא מגיע ל${found.city_name}</div>
-      <div>אזורי השירות: ${servedList}</div>`;
-  } else {
-    box.className = "area-result no";
-    box.innerHTML = `
-      <div class="big">😕 כרגע אין שירות באזור שלך</div>
-      <div>אזורי השירות: ${servedList}</div>`;
-  }
-}
+    event.preventDefault();
+
+    if (options.hidden) {
+        openOptions(input.value);
+    }
+
+    options.querySelector("button")?.focus();
+});
+
+options.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+        return;
+    }
+
+    const buttons = Array.from(options.querySelectorAll("button"));
+    const index = buttons.indexOf(document.activeElement);
+
+    if (index === -1) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    const nextIndex = (index + step + buttons.length) % buttons.length;
+    buttons[nextIndex].focus();
+});
+
+form.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !options.hidden) {
+        event.preventDefault();
+        closeOptions();
+        input.focus();
+    }
+});
+
+form.addEventListener("focusout", (event) => {
+    if (!form.contains(event.relatedTarget)) {
+        closeOptions();
+    }
+});
+
+document.addEventListener("click", (event) => {
+    if (!form.contains(event.target)) {
+        closeOptions();
+    }
+});
