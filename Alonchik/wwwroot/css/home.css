@@ -1,0 +1,569 @@
+
+/* ========================================
+   ALONCHIK - Home Page
+   ======================================== */
+
+/* תאריך ופרופיל משתמש */
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.current-date {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #DCE3D2;
+    color: #43543B;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+/* באנר הברכה */
+
+.welcome-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        to left,
+        #E6E8DA,
+        #DCE9ED
+    );
+    border-radius: 18px;
+    padding: 28px 30px;
+    min-height: 175px;
+    gap: 15px;
+}
+
+.welcome-text {
+    text-align: right;
+}
+
+.welcome-text h1 {
+    font-size: 32px;
+    color: #304536;
+    margin: 0 0 18px;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    color: #67745E;
+    margin: 0 0 10px;
+}
+
+.welcome-text span {
+    font-size: 12px;
+    color: #67745E;
+}
+
+.welcome-illustration {
+    width: 135px;
+    height: 115px;
+    flex-shrink: 0;
+}
+
+/* אזור גישה מהירה */
+
+.quick-access {
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+.quick-access h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* מלבני גישה מהירה */
+
+.quick-card {
+    background-color: var(--cream);
+    border-radius: 12px;
+    min-height: 95px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(41, 58, 50, 0.08);
+}
+
+.quick-card span {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--text);
+}
+
+/* אייקונים */
+
+.quick-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.inquiries-icon {
+    background-color: #EEE4D3;
+    color: #9B7844;
+}
+
+.customers-icon {
+    background-color: #E2E8D9;
+    color: #627B4C;
+}
+
+.faults-icon {
+    background-color: #DCEBF3;
+    color: #58849C;
+}
+
+.orders-icon {
+    background-color: #EFDFD6;
+    color: #A16D55;
+}
+
+/* התאמה למסכים קטנים */
+
+@media (max-width: 768px) {
+
+    .quick-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-banner {
+        padding: 20px;
+    }
+
+    .welcome-text h1 {
+        font-size: 24px;
+    }
+
+    .welcome-illustration {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* ========================================
+   Daily Schedule
+   ======================================== */
+
+.daily-schedule {
+    background-color: var(--cream);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 24px;
+    margin-bottom: 25px;
+}
+
+/* כותרת ובחירת תאריך */
+
+.schedule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.schedule-header h2 {
+    font-size: 23px;
+    color: var(--primary);
+    margin: 0 0 8px;
+}
+
+.schedule-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.schedule-date {
+    background-color: var(--background);
+    border: 1px solid #E0E2D9;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 13px;
+    direction: ltr;
+    cursor: pointer;
+}
+
+/* מקרא צבעים */
+
+.schedule-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.schedule-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.blue-dot {
+    background-color: var(--blue);
+}
+
+.caramel-dot {
+    background-color: var(--caramel);
+}
+
+.olive-dot {
+    background-color: var(--olive);
+}
+
+/* ציר הזמן */
+
+.schedule-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 45px;
+}
+
+.schedule-time {
+    width: 48px;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    direction: ltr;
+}
+
+/* כרטיס פעילות */
+
+.schedule-event {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    min-height: 76px;
+    border: none;
+    border-right: 4px solid;
+    border-radius: 10px;
+    text-align: right;
+    cursor: pointer;
+    color: var(--text);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.schedule-event:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(41, 58, 50, 0.08);
+}
+
+/* פעילות מיזוג אוויר */
+
+.air-event {
+    background-color: var(--light-blue);
+    border-right-color: var(--blue);
+}
+
+.air-event .event-icon {
+    color: #58849C;
+}
+
+/* פעילות שמן זית */
+
+.oil-event {
+    background-color: var(--light-caramel);
+    border-right-color: var(--caramel);
+}
+
+.oil-event .event-icon {
+    color: #A67C52;
+}
+
+/* פעילות כללית */
+
+.general-event {
+    background-color: var(--light-olive);
+    border-right-color: var(--olive);
+}
+
+.general-event .event-icon {
+    color: #627B4C;
+}
+
+/* פרטי הפעילות */
+
+.event-icon {
+    font-size: 23px;
+    width: 28px;
+    text-align: center;
+}
+
+.event-details {
+    flex: 1;
+}
+
+.event-details h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.event-details p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.event-arrow {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* שעה ללא פעילות */
+
+.empty-slot {
+    flex: 1;
+    border-bottom: 1px solid #E6E8DA;
+}
+
+/* כפתור הוספת פעילות */
+
+.schedule-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 24px;
+}
+
+.add-event-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--primary);
+    color: var(--cream);
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-event-button:hover {
+    background-color: var(--sidebar-active);
+}
+
+/* התאמה למסכים קטנים */
+
+@media (max-width: 768px) {
+
+    .daily-schedule {
+        padding: 15px;
+    }
+
+    .schedule-header {
+        flex-wrap: wrap;
+    }
+
+    .schedule-row {
+        gap: 8px;
+    }
+
+    .schedule-event {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .schedule-time {
+        width: 40px;
+    }
+}
+
+/* ========================================
+   Event Modal
+   ======================================== */
+
+.event-modal {
+    width: 480px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 20px;
+    background-color: #FFFDFA;
+    padding: 28px;
+    direction: rtl;
+    color: #344337;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.event-modal::backdrop {
+    background-color: rgba(41, 58, 50, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #E6E8DA;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 23px;
+    margin: 0 0 8px;
+    color: #293A32;
+}
+
+.modal-header p {
+    font-size: 13px;
+    color: #777D72;
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #777D72;
+    cursor: pointer;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #DDE2D7;
+    border-radius: 9px;
+    background-color: #F5F3ED;
+    color: #344337;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #A4B68B;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #E6E8DA;
+}
+
+.save-event {
+    flex: 1;
+    background-color: #293A32;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.cancel-event {
+    background-color: transparent;
+    border: 1px solid #DDE2D7;
+    border-radius: 9px;
+    padding: 13px 24px;
+    color: #344337;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.save-event:hover {
+    background-color: #4A5D4B;
+}
+/* Delete Event Button */
+
+.delete-event {
+    background-color: #F3E5E0;
+    color: #A16D55;
+    border: 1px solid #E8D4CC;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.delete-event:hover {
+    background-color: #EAD5CD;
+}
+
+.delete-event i {
+    margin-left: 5px;
+}
