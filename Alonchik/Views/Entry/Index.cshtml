@@ -1,0 +1,89 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "בחירת משתמש";
+}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>אלונצ'יק - בחירת משתמש</title>
+
+    <link rel="stylesheet" href="~/css/entry.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+
+<body>
+
+    <main class="entry-container">
+
+        <header class="entry-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+                <i class="fa-solid fa-wind"></i>
+            </div>
+
+            <h1>ALONCHIK</h1>
+            <span>BUSINESS STUDIO</span>
+        </header>
+
+        <section class="entry-heading">
+            <h2>ברוכים הבאים למערכת</h2>
+            <p>בחרו את סוג המשתמש שלכם כדי להמשיך</p>
+        </section>
+
+        <section class="role-cards">
+
+    <button type="button"
+            class="role-card technician"
+            disabled>
+
+        <div class="role-icon">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+
+        <h3>טכנאי</h3>
+        <p>ניהול משימות ותקלות</p>
+
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="role-card admin">
+
+        <div class="role-icon">
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+        <h3>אלונצ'יק</h3>
+        <p>ניהול העסקים</p>
+
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <button type="button"
+            class="role-card customer"
+            disabled>
+
+        <div class="role-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h3>לקוח</h3>
+        <p>שירות והזמנות</p>
+
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+</section>
+
+        <footer class="entry-footer">
+            כל מה שחשוב לעסק, במקום אחד.
+        </footer>
+
+    </main>
+
+</body>
+</html>
