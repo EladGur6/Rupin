@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f2e9;
+    color: #26392f;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.entry-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.entry-brand {
+    margin-bottom: 50px;
+}
+
+.brand-icon {
+    font-size: 40px;
+    color: #87966e;
+}
+
+.brand-icon .fa-wind {
+    color: #8eafc0;
+}
+
+.entry-brand h1 {
+    font-size: 36px;
+    letter-spacing: 5px;
+    margin: 12px 0 4px;
+}
+
+.entry-brand span {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #75856f;
+}
+
+.entry-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.entry-heading p {
+    color: #758073;
+    font-size: 17px;
+}
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.role-card {
+    background: white;
+    border: 1px solid #e1e4da;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-decoration: none;
+    color: #26392f;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(38, 57, 47, 0.06);
+    transition: 0.25s ease;
+}
+
+.role-card:not(:disabled):hover {
+    transform: translateY(-7px);
+    border-color: #87966e;
+    box-shadow: 0 12px 25px rgba(38, 57, 47, 0.12);
+}
+
+.role-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.admin .role-icon {
+    background: #e0e7d6;
+    color: #627a50;
+}
+
+.technician .role-icon {
+    background: #dceaf0;
+    color: #527c92;
+}
+
+.customer .role-icon {
+    background: #efe0d1;
+    color: #a67c52;
+}
+
+.role-card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.role-card p {
+    color: #758073;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.role-card:disabled {
+    cursor: default;
+}
+
+.entry-footer {
+    margin-top: 55px;
+    font-size: 14px;
+    color: #758073;
+}
+
+@media (max-width: 650px) {
+    .role-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .entry-heading h2 {
+        font-size: 26px;
+    }
+}
