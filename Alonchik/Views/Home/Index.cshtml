@@ -1,8 +1,354 @@
-﻿@{
-    ViewData["Title"] = "Main Page";
+﻿
+@{
+    ViewData["Title"] = "מסך הבית";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome Alonchik</h1>
-    <p>Learn about me <a href="https://www.facebook.com/p/%D7%90%D7%9C%D7%95%D7%A0%D7%A6%D7%99%D7%A7-%D7%A9%D7%A8%D7%95%D7%AA-%D7%9C%D7%9E%D7%95%D7%A6%D7%A8%D7%99-%D7%97%D7%A9%D7%9E%D7%9C-%D7%95%D7%9E%D7%99%D7%96%D7%95%D7%92-100063053029837/">here</a>.</p>
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+}
+
+<!-- החלק העליון של המסך -->
+<div class="home-header">
+
+    <span class="current-date">
+        @DateTime.Now.ToString("dddd, d MMMM",
+            new System.Globalization.CultureInfo("he-IL"))
+    </span>
+
+    <div class="user-avatar">א</div>
+
 </div>
+
+<!-- באנר ברכה -->
+<section class="welcome-banner">
+
+    <div class="welcome-text">
+        <h1>שלום, אלונצ'יק!</h1>
+        <p>יום מוצלח מתחיל כאן.</p>
+        <span>כל מה שחשוב לעסק שלך, במקום אחד.</span>
+    </div>
+
+    <!-- איור המשלב ענף זית ומיזוג אוויר -->
+    <svg class="welcome-illustration" viewBox="0 0 110 95">
+
+        <circle cx="55" cy="48" r="38"
+                fill="#D5DECC" />
+
+        <g stroke="#8EAFC0" fill="none"
+           stroke-width="2.5" stroke-linecap="round">
+
+            <path d="M5 25 H43 Q59 25 55 14 Q50 6 42 13" />
+            <path d="M3 35 H34 Q44 35 43 44" />
+            <path d="M8 45 H25" />
+
+        </g>
+
+        <path d="M27 87 Q57 57 88 12"
+              stroke="#7A8B63"
+              stroke-width="2"
+              fill="none" />
+
+        <g fill="#91A17A">
+
+            <ellipse cx="40" cy="65" rx="6" ry="15"
+                     transform="rotate(-40 40 65)" />
+
+            <ellipse cx="55" cy="45" rx="6" ry="15"
+                     transform="rotate(-40 55 45)" />
+
+            <ellipse cx="70" cy="25" rx="6" ry="15"
+                     transform="rotate(-40 70 25)" />
+
+            <ellipse cx="57" cy="70" rx="6" ry="15"
+                     transform="rotate(55 57 70)" />
+
+            <ellipse cx="72" cy="49" rx="6" ry="15"
+                     transform="rotate(55 72 49)" />
+
+            <ellipse cx="87" cy="29" rx="6" ry="15"
+                     transform="rotate(55 87 29)" />
+
+        </g>
+
+    </svg>
+
+</section>
+
+<!-- גישה מהירה -->
+<section class="quick-access">
+
+    <h2>גישה מהירה</h2>
+
+    <div class="quick-access-grid">
+
+        <a href="#" class="quick-card">
+            <div class="quick-icon inquiries-icon">
+                <i class="fa-regular fa-message"></i>
+            </div>
+            <span>פניות לקוחות</span>
+        </a>
+
+        <a href="#" class="quick-card">
+            <div class="quick-icon customers-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <span>ניהול לקוחות</span>
+        </a>
+
+        <a href="#" class="quick-card">
+            <div class="quick-icon faults-icon">
+                <i class="fa-solid fa-wrench"></i>
+            </div>
+            <span>ניהול תקלות</span>
+        </a>
+
+        <a href="#" class="quick-card">
+            <div class="quick-icon orders-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <span>ניהול הזמנות</span>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- לוח זמנים יומי -->
+
+<section class="daily-schedule">
+
+    <div class="schedule-header">
+
+        <div>
+            <h2>היום שלי</h2>
+            <p>לוח זמנים יומי</p>
+        </div>
+
+        <input type="date"
+               id="scheduleDate"
+               class="schedule-date"
+               aria-label="בחירת תאריך"
+               value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+    </div>
+
+    <!-- מקרא צבעים -->
+
+    <div class="schedule-legend">
+
+        <span>
+            <span class="legend-dot blue-dot"></span>
+            מיזוג אוויר
+        </span>
+
+        <span>
+            <span class="legend-dot caramel-dot"></span>
+            שמן זית
+        </span>
+
+        <span>
+            <span class="legend-dot olive-dot"></span>
+            כללי
+        </span>
+
+    </div>
+
+    <!-- פעילויות יומיות -->
+
+    <div class="schedule-timeline">
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">08:00</span>
+
+            <button type="button" class="schedule-event air-event">
+
+                <i class="fa-solid fa-snowflake event-icon"></i>
+
+                <div class="event-details">
+                    <h3>התקנת מזגן</h3>
+                    <p>חיפה</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-left event-arrow"></i>
+
+            </button>
+
+        </div>
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">09:00</span>
+
+            <div class="empty-slot"></div>
+
+        </div>
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">10:30</span>
+
+            <button type="button" class="schedule-event air-event">
+
+                <i class="fa-solid fa-wrench event-icon"></i>
+
+                <div class="event-details">
+                    <h3>טיפול בתקלה</h3>
+                    <p>קריית מוצקין</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-left event-arrow"></i>
+
+            </button>
+
+        </div>
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">12:00</span>
+
+            <button type="button" class="schedule-event oil-event">
+
+                <i class="fa-solid fa-truck event-icon"></i>
+
+                <div class="event-details">
+                    <h3>משלוח שמן זית</h3>
+                    <p>הזמנת לקוח</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-left event-arrow"></i>
+
+            </button>
+
+        </div>
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">13:00</span>
+
+            <div class="empty-slot"></div>
+
+        </div>
+
+        <div class="schedule-row">
+
+            <span class="schedule-time">14:00</span>
+
+            <button type="button" class="schedule-event general-event">
+
+                <i class="fa-regular fa-calendar event-icon"></i>
+
+                <div class="event-details">
+                    <h3>פגישה עם ספק</h3>
+                    <p>משרד</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-left event-arrow"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="schedule-footer">
+
+        <button type="button" class="add-event-button">
+            <i class="fa-solid fa-plus"></i>
+            הוספת פעילות
+        </button>
+
+    </div>
+
+</section>
+
+<!-- חלונית הוספת פעילות -->
+
+<dialog id="eventModal" class="event-modal">
+
+    <div class="modal-header">
+        <div>
+            <h2 id="modalTitle">הוספת פעילות חדשה</h2>
+            <p>תכנון וניהול סדר היום שלך</p>
+        </div>
+
+        <button type="button" id="closeEventModal"
+                class="close-modal" aria-label="סגירה">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <form id="eventForm">
+
+        <div class="form-group">
+            <label for="eventTitle">שם הפעילות</label>
+            <input type="text" id="eventTitle"
+                   placeholder="לדוגמה: התקנת מזגן"
+                   required />
+        </div>
+
+        <div class="form-group">
+            <label for="eventCategory">סוג פעילות</label>
+
+            <select id="eventCategory" required>
+                <option value="air">מיזוג אוויר</option>
+                <option value="oil">שמן זית</option>
+                <option value="general">כללי</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="eventDate">תאריך</label>
+                <input type="date" id="eventDate" required />
+            </div>
+
+            <div class="form-group">
+                <label for="eventTime">שעה</label>
+                <input type="time" id="eventTime" required />
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="eventLocation">מיקום</label>
+            <input type="text" id="eventLocation"
+                   placeholder="כתובת או שם מקום" />
+        </div>
+
+        <div class="form-group">
+            <label for="eventNotes">הערות</label>
+            <textarea id="eventNotes" rows="3"
+                      placeholder="מידע נוסף על הפעילות"></textarea>
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="submit" id="saveEvent" class="save-event">
+                שמירת פעילות
+            </button>
+
+            <button type="button" id="cancelEvent"
+                    class="cancel-event">
+                ביטול
+            </button> 
+            
+            <button type="button" id="deleteEvent"
+                class="delete-event" hidden>
+                <i class="fa-solid fa-trash"></i>
+                 מחיקה
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+@section Scripts {
+    <script src="~/js/calendar.js"
+            asp-append-version="true"></script>
+}
