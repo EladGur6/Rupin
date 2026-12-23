@@ -314,7 +314,7 @@
 .cs-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: end;
+    align-items: start;
     gap: 16px;
 }
 
