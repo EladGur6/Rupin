@@ -243,3 +243,67 @@ document.addEventListener("click", (event) => {
         closeOptions();
     }
 });
+
+function initBrandCarousel() {
+    const viewport = document.querySelector(".brand-carousel-window");
+    if (!viewport) {
+        return;
+    }
+
+    const track = viewport.querySelector(".brand-carousel-track");
+    const brands = Array.from(track.children);
+    const mobile = window.matchMedia("(max-width: 680px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let position = 0;
+    let timer;
+
+    for (const brand of brands) {
+        const copy = brand.cloneNode(true);
+        copy.dataset.brandCopy = "";
+        copy.setAttribute("aria-hidden", "true");
+        track.append(copy);
+    }
+
+    function setPosition(index) {
+        position = index;
+        viewport.style.setProperty("--brand-position", position);
+    }
+
+    function advance() {
+        if (document.hidden || viewport.matches(":hover")) {
+            return;
+        }
+
+        if (position === brands.length) {
+            // Reset to the matching original items without a visible jump.
+            viewport.classList.remove("is-sliding");
+            setPosition(0);
+            track.getBoundingClientRect();
+        }
+
+        viewport.classList.add("is-sliding");
+        setPosition(position + 1);
+    }
+
+    function updateCarousel() {
+        window.clearInterval(timer);
+
+        const visibleBrands = mobile.matches ? 3 : 5;
+        const shouldMove = !reducedMotion.matches && brands.length > visibleBrands;
+
+        viewport.classList.remove("is-sliding");
+        viewport.classList.toggle("is-moving", shouldMove);
+        setPosition(0);
+
+        if (shouldMove) {
+            timer = window.setInterval(advance, 4000);
+        }
+    }
+
+    mobile.addEventListener("change", updateCarousel);
+    reducedMotion.addEventListener("change", updateCarousel);
+    updateCarousel();
+}
+
+initBrandCarousel();

@@ -1,5 +1,19 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment WebHost
+
 @{
     Layout = null;
+
+    var acBrands = new (string Name, string Slug)[]
+    {
+        ("Tadiran", "tadiran"),
+        ("Electra", "electra"),
+        ("Tornado", "tornado"),
+        ("LG", "lg"),
+        ("Samsung", "samsung"),
+        ("Mitsubishi Electric", "mitsubishi-electric"),
+        ("Daikin", "daikin"),
+        ("Fujitsu", "fujitsu")
+    };
 
     var whatsapp = "https://wa.me/972532845121";
     var oilMessage = System.Uri.EscapeDataString(
@@ -68,6 +82,35 @@
                  width="514"
                  height="396"
                  fetchpriority="high">
+        </section>
+
+        <section class="brand-carousel" aria-labelledby="brand-carousel-title">
+            <h2 class="brand-carousel-title" id="brand-carousel-title">
+                שירות למגוון מותגי מזגנים
+            </h2>
+
+            <div class="brand-carousel-window" dir="ltr">
+                <ul class="brand-carousel-track" role="list">
+                    @foreach (var (name, slug) in acBrands)
+                    {
+                        var logoPath = $"images/brands/{slug}.svg";
+
+                        <li class="brand-carousel-item brand-carousel-item--@slug">
+                            @if (WebHost.WebRootFileProvider.GetFileInfo(logoPath).Exists)
+                            {
+                                <img src="@Url.Content("~/" + logoPath)"
+                                     alt="@name"
+                                     width="140"
+                                     height="40">
+                            }
+                            else
+                            {
+                                <span>@name</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
         </section>
 
         <div class="service-area">
