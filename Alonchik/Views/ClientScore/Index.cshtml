@@ -10,7 +10,10 @@
 <div class="cs-page">
     <header class="cs-header">
         <h1>דירוג לקוחות</h1>
-        <a asp-action="Create" class="cs-button cs-button-main">לקוח חדש</a>
+        <div class="cs-actions">
+            <a asp-action="Technician" class="cs-button">מסך טכנאי</a>
+            <a asp-action="Create" class="cs-button cs-button-main">לקוח חדש</a>
+        </div>
     </header>
 
     <form asp-action="Index" method="get" class="cs-search" role="search">

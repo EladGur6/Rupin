@@ -1,0 +1,70 @@
+@model TechnicianView
+@{
+    ViewData["Title"] = "סיכומי ביקור";
+}
+
+@section Styles {
+    <partial name="_Styles" />
+}
+
+<div class="cs-page">
+    <h1>סיכומי ביקור</h1>
+
+    @if (TempData["Saved"] is string saved)
+    {
+        <p class="cs-panel cs-saved" role="status">@saved</p>
+    }
+
+    <section>
+        <div class="cs-section-head">
+            <h2>ביקורים שמחכים לסיכום</h2>
+        </div>
+        @if (Model.Waiting.Count == 0)
+        {
+            <p class="cs-panel cs-muted">אין ביקורים שמחכים לסיכום.</p>
+        }
+        else
+        {
+            <ul class="cs-list">
+                @foreach (var (job, customer) in Model.Waiting)
+                {
+                    <li class="cs-row">
+                        <strong>@customer.Name</strong>
+                        <span>@job.Date.ToString("dd.MM.yyyy")</span>
+                        <a asp-action="Visit" asp-route-customerId="@customer.Id" asp-route-jobId="@job.Id"
+                           asp-route-fromTechnician="true" class="cs-button cs-button-main">מילוי סיכום</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section>
+        <div class="cs-section-head">
+            <h2>ביקור אחר</h2>
+        </div>
+        <form asp-action="Technician" method="get" class="cs-search" role="search">
+            <label for="query" class="visually-hidden">חיפוש לקוח</label>
+            <input id="query" name="query" type="search" value="@Model.Query" placeholder="חיפוש לקוח לפי שם או טלפון" />
+            <button type="submit" class="cs-button">חיפוש</button>
+        </form>
+        @if (Model.Customers.Count > 0)
+        {
+            <ul class="cs-list">
+                @foreach (var customer in Model.Customers)
+                {
+                    <li class="cs-row">
+                        <strong>@customer.Name</strong>
+                        <bdi dir="ltr" class="cs-ltr">@customer.Phone</bdi>
+                        <a asp-action="Visit" asp-route-customerId="@customer.Id" asp-route-fromTechnician="true"
+                           class="cs-button">סיכום ביקור חדש</a>
+                    </li>
+                }
+            </ul>
+        }
+        else if (!string.IsNullOrWhiteSpace(Model.Query))
+        {
+            <p class="cs-panel">לא נמצא לקוח שמתאים ל-"@Model.Query". אלון צריך להוסיף אותו קודם.</p>
+        }
+    </section>
+</div>

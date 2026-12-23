@@ -61,7 +61,26 @@
     font-size: 14px;
 }
 
+.cs-page .cs-hint {
+    margin-bottom: 12px;
+}
+
+.cs-page .cs-saved {
+    background-color: #DDE8D0;
+    margin-top: 16px;
+}
+
+.cs-ltr {
+    text-align: right;
+}
+
 /* כפתורים */
+
+.cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 .cs-button {
     display: inline-flex;

@@ -1,0 +1,39 @@
+@model OpinionForm
+@{
+    ViewData["Title"] = "חוות דעת על לקוח";
+}
+
+@section Styles {
+    <partial name="_Styles" />
+}
+
+<div class="cs-page cs-narrow">
+    <a asp-action="Details" asp-route-id="@Model.CustomerId" class="cs-back">חזרה לכרטיס הלקוח</a>
+    <h1>מה דעתך על @ViewData["CustomerName"]?</h1>
+
+    <form asp-action="Opinion" method="post" class="cs-panel cs-form">
+        <input type="hidden" asp-for="CustomerId" />
+
+        <fieldset>
+            <legend>ציון</legend>
+            <p class="cs-muted">1 = לא הייתי עובד איתו שוב, 5 = לקוח מצוין</p>
+            @for (var rating = 1; rating <= 5; rating++)
+            {
+                <label class="cs-choice"><input type="radio" asp-for="Rating" value="@rating" id="rating-@rating" /> @rating</label>
+            }
+            <span asp-validation-for="Rating" class="cs-error"></span>
+        </fieldset>
+
+        <div>
+            <label asp-for="Note">הסבר קצר (לא חובה)</label>
+            <textarea asp-for="Note" rows="3"></textarea>
+            <span asp-validation-for="Note" class="cs-error"></span>
+        </div>
+
+        <button type="submit" class="cs-button cs-button-main">שמירת חוות הדעת</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

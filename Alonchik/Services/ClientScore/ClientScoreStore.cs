@@ -12,6 +12,7 @@ public class ClientScoreStore
     private readonly Lock _lock = new();
     private readonly List<Customer> _customers = SampleData.Customers();
     private readonly List<Job> _jobs = SampleData.Jobs();
+    private readonly List<OwnerOpinion> _opinions = SampleData.Opinions();
     private readonly List<SocialReview> _reviews = [];
     private readonly Dictionary<int, CustomerScore> _scores = [];
 
@@ -80,6 +81,23 @@ public class ClientScoreStore
         lock (_lock) return _reviews.Where(review => review.CustomerId == customerId).ToList();
     }
 
+    public OwnerOpinion? OpinionOf(int customerId)
+    {
+        lock (_lock) return _opinions.Find(opinion => opinion.CustomerId == customerId);
+    }
+
+    // ביקורים שהסתיימו ועוד אין להם סיכום, מהישן לחדש
+    public List<(Job Job, Customer Customer)> VisitsWaitingForSummary()
+    {
+        lock (_lock)
+        {
+            return _jobs.Where(job => job.Status == JobStatus.Completed && job.Summary == null)
+                .OrderBy(job => job.Date)
+                .Select(job => (job, _customers.First(customer => customer.Id == job.CustomerId)))
+                .ToList();
+        }
+    }
+
     public CustomerScore? ScoreOf(int customerId)
     {
         lock (_lock) return _scores.GetValueOrDefault(customerId);
@@ -92,6 +110,7 @@ public class ClientScoreStore
             var score = ScoreCalculator.Calculate(
                 customerId,
                 _jobs.Where(job => job.CustomerId == customerId),
+                _opinions.Find(opinion => opinion.CustomerId == customerId),
                 _reviews.Where(review => review.CustomerId == customerId),
                 DateTime.Now);
             _scores[customerId] = score;
@@ -101,7 +120,7 @@ public class ClientScoreStore
 
     // jobId ריק = עבודה חדשה. שליחה חוזרת על עבודה קיימת מעדכנת אותה.
     // מחזיר false אם העבודה לא קיימת, שייכת ללקוח אחר או בוטלה.
-    public bool SaveFeedback(int customerId, int? jobId, DateTime date, decimal? amount, JobFeedback feedback)
+    public bool SaveVisit(int customerId, int? jobId, DateTime date, VisitSummary summary)
     {
         lock (_lock)
         {
@@ -118,10 +137,26 @@ public class ClientScoreStore
             }
 
             job.Date = date;
-            job.Amount = amount;
-            job.Feedback = feedback;
+            job.Summary = summary;
             Recalculate(customerId);
             return true;
+        }
+    }
+
+    // לכל לקוח יש חוות דעת אחת, והחדשה מחליפה את הקודמת.
+    public void SaveOpinion(int customerId, int rating, string? note)
+    {
+        lock (_lock)
+        {
+            _opinions.RemoveAll(opinion => opinion.CustomerId == customerId);
+            _opinions.Add(new OwnerOpinion
+            {
+                CustomerId = customerId,
+                Rating = rating,
+                Note = note,
+                UpdatedAt = DateTime.Now
+            });
+            Recalculate(customerId);
         }
     }
 

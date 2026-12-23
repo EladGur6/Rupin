@@ -25,19 +25,41 @@ public class Job
     public decimal? Amount { get; set; }
     public JobStatus Status { get; set; } = JobStatus.Completed;
 
-    // null = אלון עוד לא מילא משוב על העבודה
-    public JobFeedback? Feedback { get; set; }
+    // null = הטכנאי עוד לא מילא סיכום ביקור
+    public VisitSummary? Summary { get; set; }
 }
 
-public class JobFeedback
+public enum PaymentStatus
 {
-    public bool PaidOnTime { get; set; }
+    OnTime,
+    Late,
+
+    // בסוף הביקור עוד לא תמיד יודעים. לא מוריד ציון, ואלון יכול לתקן אחר כך.
+    NotKnownYet
+}
+
+// חוות הדעת של הטכנאי אחרי ביקור
+public class VisitSummary
+{
+    public string TechnicianName { get; set; } = string.Empty;
+    public PaymentStatus Payment { get; set; }
     public bool KeptSchedule { get; set; }
     public int ChangesCount { get; set; }
 
     // רק תלונות לא מוצדקות. תלונה מוצדקת היא טעות של העסק ולא של הלקוח.
     public int UnjustifiedComplaints { get; set; }
     public string? Note { get; set; }
+}
+
+// חוות הדעת הידנית של אלון. אחת לכל לקוח, ואפשר לעדכן אותה.
+public class OwnerOpinion
+{
+    public int CustomerId { get; set; }
+
+    // 1 עד 5
+    public int Rating { get; set; }
+    public string? Note { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 
 public class SocialReview
@@ -68,6 +90,8 @@ public class CustomerScore
     // null = אין מספיק מידע
     public decimal? Score { get; set; }
     public Recommendation Recommendation { get; set; }
+
+    // true = אין חוות דעת של טכנאי או של אלון, והציון לפי ביקורות ברשת בלבד
     public bool IsPartial { get; set; }
     public List<string> Reasons { get; set; } = [];
     public DateTime CalculatedAt { get; set; }

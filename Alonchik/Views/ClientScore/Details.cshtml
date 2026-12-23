@@ -51,7 +51,7 @@
                 }
                 else
                 {
-                    <p>אין עבודות עם משוב ואין ביקורות על הלקוח הזה.</p>
+                    <p>אין עדיין חוות דעת של טכנאי או של אלון, ולא נמצאו ביקורות ברשת.</p>
                 }
                 <p class="cs-muted">חושב ב-@score.CalculatedAt.ToString("dd.MM.yyyy, HH:mm"). ההחלטה הסופית שלך.</p>
             </div>
@@ -60,12 +60,32 @@
 
     <section>
         <div class="cs-section-head">
-            <h2>עבודות</h2>
-            <a asp-action="Feedback" asp-route-customerId="@Model.Customer.Id" class="cs-button">הוספת עבודה ומשוב</a>
+            <h2>חוות הדעת של אלון</h2>
+            <a asp-action="Opinion" asp-route-customerId="@Model.Customer.Id" class="cs-button">
+                @(Model.Opinion == null ? "הוספת חוות דעת" : "עדכון חוות דעת")
+            </a>
+        </div>
+        <div class="cs-panel">
+            @if (Model.Opinion == null)
+            {
+                <p class="cs-muted">עוד לא כתבת חוות דעת על הלקוח הזה.</p>
+            }
+            else
+            {
+                <p><strong>@Model.Opinion.Rating מתוך 5</strong> @Model.Opinion.Note</p>
+                <p class="cs-muted">עודכן ב-@Model.Opinion.UpdatedAt.ToString("dd.MM.yyyy")</p>
+            }
+        </div>
+    </section>
+
+    <section>
+        <div class="cs-section-head">
+            <h2>סיכומי ביקור של הטכנאים</h2>
+            <a asp-action="Visit" asp-route-customerId="@Model.Customer.Id" class="cs-button">הוספת סיכום ביקור</a>
         </div>
         @if (Model.Jobs.Count == 0)
         {
-            <p class="cs-panel cs-muted">עוד לא רשומות עבודות ללקוח הזה.</p>
+            <p class="cs-panel cs-muted">עוד לא היו ביקורים אצל הלקוח הזה.</p>
         }
         else
         {
@@ -83,30 +103,32 @@
                         <div class="cs-row-text">
                             @if (job.Status == JobStatus.Cancelled)
                             {
-                                <span class="cs-muted">בוטלה, לא נכנסת לציון</span>
+                                <span class="cs-muted">בוטל, לא נכנס לציון</span>
                             }
-                            else if (job.Feedback == null)
+                            else if (job.Summary == null)
                             {
-                                <span class="cs-muted">מחכה למשוב</span>
+                                <span class="cs-muted">מחכה לסיכום של הטכנאי</span>
                             }
                             else
                             {
                                 <span>
-                                    @(job.Feedback.PaidOnTime ? "שולם בזמן" : "לא שולם בזמן"),
-                                    @(job.Feedback.KeptSchedule ? "עמד בלוח הזמנים" : "לא עמד בלוח הזמנים"),
-                                    שינויים:&nbsp;@job.Feedback.ChangesCount,
-                                    תלונות לא מוצדקות:&nbsp;@job.Feedback.UnjustifiedComplaints
+                                    @(job.Summary.Payment switch
+                                    {
+                                        PaymentStatus.OnTime => "שילם בזמן",
+                                        PaymentStatus.Late => "לא שילם בזמן",
+                                        _ => "עוד לא ידוע אם שילם בזמן"
+                                    }),
+                                    @(job.Summary.KeptSchedule ? "עמד בלוח הזמנים" : "לא עמד בלוח הזמנים"),
+                                    שינויים:&nbsp;@job.Summary.ChangesCount,
+                                    תלונות לא מוצדקות:&nbsp;@job.Summary.UnjustifiedComplaints
                                 </span>
-                                @if (!string.IsNullOrWhiteSpace(job.Feedback.Note))
-                                {
-                                    <span class="cs-muted">@job.Feedback.Note</span>
-                                }
+                                <span class="cs-muted">@job.Summary.TechnicianName@(string.IsNullOrWhiteSpace(job.Summary.Note) ? "" : ": " + job.Summary.Note)</span>
                             }
                         </div>
                         @if (job.Status != JobStatus.Cancelled)
                         {
-                            <a asp-action="Feedback" asp-route-customerId="@Model.Customer.Id" asp-route-jobId="@job.Id"
-                               class="cs-button">@(job.Feedback == null ? "מילוי משוב" : "תיקון משוב")</a>
+                            <a asp-action="Visit" asp-route-customerId="@Model.Customer.Id" asp-route-jobId="@job.Id"
+                               class="cs-button">@(job.Summary == null ? "מילוי סיכום" : "תיקון סיכום")</a>
                         }
                     </li>
                 }
@@ -118,6 +140,10 @@
         <div class="cs-section-head">
             <h2>ביקורות שהלקוח כתב ברשת</h2>
         </div>
+        @if (Model.Reviews.Count > 0 && score is { Score: not null, IsPartial: false })
+        {
+            <p class="cs-muted cs-hint">לא נכנסות לציון, כי כבר יש חוות דעת של טכנאי או של אלון.</p>
+        }
         @if (Model.Reviews.Count == 0)
         {
             <p class="cs-panel cs-muted">לא נמצאו ביקורות.</p>

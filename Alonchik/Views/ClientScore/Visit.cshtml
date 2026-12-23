@@ -1,6 +1,6 @@
-@model FeedbackForm
+@model VisitForm
 @{
-    ViewData["Title"] = "משוב על עבודה";
+    ViewData["Title"] = "סיכום ביקור";
 }
 
 @section Styles {
@@ -8,32 +8,41 @@
 }
 
 <div class="cs-page cs-narrow">
-    <a asp-action="Details" asp-route-id="@Model.CustomerId" class="cs-back">חזרה לכרטיס של @ViewData["CustomerName"]</a>
-    <h1>משוב על עבודה</h1>
+    @if (Model.FromTechnician)
+    {
+        <a asp-action="Technician" class="cs-back">חזרה לרשימת הביקורים</a>
+    }
+    else
+    {
+        <a asp-action="Details" asp-route-id="@Model.CustomerId" class="cs-back">חזרה לכרטיס הלקוח</a>
+    }
+    <h1>סיכום ביקור אצל @ViewData["CustomerName"]</h1>
 
-    <form asp-action="Feedback" method="post" class="cs-panel cs-form">
+    <form asp-action="Visit" method="post" class="cs-panel cs-form">
         <input type="hidden" asp-for="CustomerId" />
         <input type="hidden" asp-for="JobId" />
+        <input type="hidden" asp-for="FromTechnician" />
 
         <div class="cs-pair">
             <div>
-                <label asp-for="Date">תאריך סיום העבודה</label>
-                <input asp-for="Date" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
-                <span asp-validation-for="Date" class="cs-error"></span>
+                <label asp-for="TechnicianName">שם הטכנאי</label>
+                <input asp-for="TechnicianName" autocomplete="name" />
+                <span asp-validation-for="TechnicianName" class="cs-error"></span>
             </div>
             <div>
-                <label asp-for="Amount">סכום בשקלים (לא חובה)</label>
-                <input asp-for="Amount" type="number" min="0" step="0.01" inputmode="decimal" />
-                <span asp-validation-for="Amount" class="cs-error"></span>
+                <label asp-for="Date">תאריך הביקור</label>
+                <input asp-for="Date" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Date" class="cs-error"></span>
             </div>
         </div>
 
         <fieldset>
             <legend>הלקוח שילם בזמן?</legend>
-            <p class="cs-muted">עד 14 יום אחרי סיום העבודה</p>
-            <label class="cs-choice"><input type="radio" asp-for="PaidOnTime" value="true" id="paid-yes" /> כן</label>
-            <label class="cs-choice"><input type="radio" asp-for="PaidOnTime" value="false" id="paid-no" /> לא</label>
-            <span asp-validation-for="PaidOnTime" class="cs-error"></span>
+            <p class="cs-muted">עד 14 יום אחרי הביקור. אם עוד מוקדם לדעת, אלון יוכל לעדכן אחר כך.</p>
+            <label class="cs-choice"><input type="radio" asp-for="Payment" value="OnTime" id="paid-yes" /> כן</label>
+            <label class="cs-choice"><input type="radio" asp-for="Payment" value="Late" id="paid-no" /> לא</label>
+            <label class="cs-choice"><input type="radio" asp-for="Payment" value="NotKnownYet" id="paid-unknown" /> עוד לא ידוע</label>
+            <span asp-validation-for="Payment" class="cs-error"></span>
         </fieldset>
 
         <fieldset>
@@ -57,12 +66,12 @@
         </div>
 
         <div>
-            <label asp-for="Note">הערה (לא חובה, לא משפיעה על הציון)</label>
+            <label asp-for="Note">איך היה הביקור? (לא חובה)</label>
             <textarea asp-for="Note" rows="3"></textarea>
             <span asp-validation-for="Note" class="cs-error"></span>
         </div>
 
-        <button type="submit" class="cs-button cs-button-main">שמירת המשוב</button>
+        <button type="submit" class="cs-button cs-button-main">שמירת הסיכום</button>
     </form>
 </div>
 
