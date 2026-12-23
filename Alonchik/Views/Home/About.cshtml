@@ -1,0 +1,258 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment WebHost
+
+@{
+    Layout = null;
+
+    var acBrands = new (string Name, string Slug)[]
+    {
+        ("Tadiran", "tadiran"),
+        ("Electra", "electra"),
+        ("Tornado", "tornado"),
+        ("LG", "lg"),
+        ("Samsung", "samsung"),
+        ("Mitsubishi Electric", "mitsubishi-electric"),
+        ("Daikin", "daikin"),
+        ("Fujitsu", "fujitsu")
+    };
+
+    var whatsapp = "https://wa.me/972532845121";
+    var oilMessage = System.Uri.EscapeDataString(
+        "היי אלון, אשמח להזמין פח שמן זית כתית מעולה מרמת הגולן, 2 ליטר ב־122 ₪. האם זמין ואיך אפשר לקבל אותו?");
+    var serviceMessage = System.Uri.EscapeDataString(
+        "היי אלון, אשמח לקבל פרטים על מסלול השירות השנתי למזגן.");
+
+    var oilOrder = $"{whatsapp}?text={oilMessage}";
+    var serviceInquiry = $"{whatsapp}?text={serviceMessage}";
+}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="אלונצ׳יק – שירותי מיזוג ומוצרי חשמל בקריית אונו, גני תקווה והסביבה, ושמן זית מרמת הגולן.">
+    <title>אודות אלונצ׳יק | מיזוג, מוצרי חשמל ושמן זית</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap">
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav frame" aria-label="ניווט ראשי">
+            <a class="brand" href="@Url.Action("Index", "Home")">
+                <img src="@Url.Content("~/images/alonchik-logo.jpg")"
+                     alt="אלונצ׳יק – דף הבית"
+                     width="56"
+                     height="56">
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">אודות</a>
+                <a href="#ac">שירותי מיזוג</a>
+                <a href="#appliances">מוצרי חשמל</a>
+                <a href="#oil">שמן זית</a>
+            </div>
+
+            <a class="button" href="#contact">צור קשר</a>
+        </nav>
+    </header>
+
+    <main class="frame">
+        <section class="hero" id="about" aria-labelledby="hero-title">
+            <div>
+                <h1 id="hero-title">שירותי מיזוג ומוצרי חשמל</h1>
+                <p class="hero-lead">
+                    התקנות, תיקונים ותחזוקה בקריית אונו, גני תקווה והסביבה.
+                </p>
+                <p class="hero-meta">אלון הדלנד · מאז 2017</p>
+
+                <div class="actions">
+                    <a class="button" href="tel:0532845121">התקשרו לאלון</a>
+                    <a class="button button-outline" href="@whatsapp">וואטסאפ</a>
+                </div>
+
+                <a class="hero-oil-link" href="#oil">לשמן הזית מרמת הגולן</a>
+            </div>
+
+            <img class="hero-image"
+                 src="@Url.Content("~/images/alonchik-hero.jpg")"
+                 alt="טכנאי מטפל במזגן עילי"
+                 width="514"
+                 height="396"
+                 fetchpriority="high">
+        </section>
+
+        <section class="brand-carousel" aria-labelledby="brand-carousel-title">
+            <h2 class="brand-carousel-title" id="brand-carousel-title">
+                שירות למגוון מותגי מזגנים
+            </h2>
+
+            <div class="brand-carousel-window" dir="ltr">
+                <ul class="brand-carousel-track" role="list">
+                    @foreach (var (name, slug) in acBrands)
+                    {
+                        var logoPath = $"images/brands/{slug}.svg";
+
+                        <li class="brand-carousel-item brand-carousel-item--@slug">
+                            @if (WebHost.WebRootFileProvider.GetFileInfo(logoPath).Exists)
+                            {
+                                <img src="@Url.Content("~/" + logoPath)"
+                                     alt="@name"
+                                     width="140"
+                                     height="40">
+                            }
+                            else
+                            {
+                                <span>@name</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        <div class="service-area">
+            <section class="area" id="area" aria-labelledby="area-title">
+                <h2 id="area-title">האם אלון מגיע אליי?</h2>
+                <p>הקלידו או בחרו יישוב כדי לבדוק אם הוא באזור השירות.</p>
+
+                <form id="areaForm">
+                    <label for="cityInput">שם היישוב</label>
+
+                    <div class="area-check">
+                        <div class="city-picker">
+                            <div class="city-field">
+                                <input id="cityInput"
+                                       name="city"
+                                       placeholder="לדוגמה: גני תקווה"
+                                       autocomplete="off">
+
+                                <button id="cityToggle"
+                                        class="city-toggle"
+                                        type="button"
+                                        aria-label="פתיחה וסגירה של רשימת היישובים"
+                                        aria-expanded="false"
+                                        aria-controls="cityOptions">
+                                    <span aria-hidden="true">▾</span>
+                                </button>
+                            </div>
+
+                            <ul id="cityOptions"
+                                class="city-options"
+                                aria-label="יישובים באזור השירות"
+                                hidden></ul>
+                        </div>
+
+                        <button class="button" type="submit">בדקו</button>
+                    </div>
+                </form>
+
+                <p id="areaResult" class="area-result" role="status"></p>
+
+                <div id="areaActions" class="actions" hidden>
+                    <a class="button" href="tel:0532845121">התקשרו לאלון</a>
+                    <a id="areaWhatsapp" class="button button-wa">הזמינו תיקון בוואטסאפ</a>
+                </div>
+
+                <div id="areaInquiry" class="actions" hidden>
+                    <a id="areaInquiryWhatsapp" class="button button-wa">
+                        בררו עם אלון בוואטסאפ
+                    </a>
+                </div>
+            </section>
+
+            <aside class="service-map" aria-label="מפת אזור השירות">
+                <iframe id="serviceMap"
+                        title="מפת קריית אונו והסביבה"
+                        src="https://maps.google.com/maps?q=Kiryat%20Ono%2C%20Israel&amp;z=12&amp;output=embed"
+                        loading="lazy"></iframe>
+
+                <p id="mapCaption">קריית אונו והסביבה · בחרו יישוב כדי לראות אותו במפה</p>
+            </aside>
+        </div>
+
+        <div class="services">
+            <section id="ac" aria-labelledby="ac-title">
+                <h2 id="ac-title">שירותי מיזוג אוויר</h2>
+                <ul class="service-list">
+                    <li>התקנות, תיקונים ותחזוקה עונתית</li>
+                    <li>טיפול במזגני אינוורטר ובמערכות VRF</li>
+                    <li>שירות למזגנים עיליים ומיני מרכזיים</li>
+                    <li>חלקי חילוף למזגנים</li>
+                </ul>
+            </section>
+
+            <section id="appliances" aria-labelledby="appliances-title">
+                <h2 id="appliances-title">שירות למוצרי חשמל</h2>
+                <ul class="service-list">
+                    <li>מקררים</li>
+                    <li>מכונות כביסה ומייבשים</li>
+                    <li>תנורים</li>
+                    <li>מדיחי כלים</li>
+                </ul>
+            </section>
+
+            <section class="service-plan" aria-labelledby="plan-title">
+                <div>
+                    <h3 id="plan-title">מסלול שירות שנתי למזגן</h3>
+                    <p>
+                        כשהמזגן צריך טיפול, טוב לדעת למי לפנות.
+                        עם מסלול השירות השנתי של אלונצ׳יק, אלון הוא הכתובת שלכם לשירות לאורך השנה.
+                    </p>
+                </div>
+
+                <a class="button button-outline" href="@serviceInquiry">ספרו לי על המסלול</a>
+            </section>
+        </div>
+
+        <section class="oil" id="oil" aria-labelledby="oil-title">
+            <div class="oil-copy">
+                <h2 id="oil-title">שמן זית מרמת הגולן</h2>
+                <p class="oil-subtitle">כתית מעולה · 2 ליטר</p>
+                <p>100% זיתים ישראליים בכבישה קרה. כשר וללא חומרים משמרים.</p>
+                <p class="oil-price">122 ₪</p>
+                <p>רוצים פח למטבח? שלחו לאלון הודעה לבירור זמינות ותיאום קבלה.</p>
+                <a class="button button-olive" href="@oilOrder">הזמינו שמן זית בוואטסאפ</a>
+            </div>
+
+            <img class="oil-image"
+                 src="@Url.Content("~/images/olive-oil.jpg")"
+                 alt="פח שמן זית אלונצ׳יק, 2 ליטר"
+                 loading="lazy">
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="contact-info">
+                <h2 id="contact-title">דברו עם אלונצ׳יק</h2>
+                <p>אלון הדלנד · א.ד. גורדון 12, קריית אונו</p>
+
+                <div class="contact-phones">
+                    <a href="tel:0532845121"><bdi>053-2845121</bdi></a>
+                    <a href="tel:0503337457"><bdi>050-3337457</bdi></a>
+                </div>
+            </div>
+
+            <div class="contact-socials">
+                <a class="social-link social-whatsapp" href="@whatsapp">
+                    <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+                         alt="" width="22" height="22" loading="lazy">
+                    <span>שלחו הודעה בוואטסאפ</span>
+                </a>
+
+                <a class="social-link social-facebook"
+                   href="https://www.facebook.com/p/100063053029837/">
+                    <img src="https://cdn.simpleicons.org/facebook/FFFFFF"
+                         alt="" width="22" height="22" loading="lazy">
+                    <span>אלונצ׳יק בפייסבוק</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer frame">אלונצ׳יק בע״מ · ח.פ. 514646470</footer>
+
+    <script src="~/js/about.js" asp-append-version="true" defer></script>
+</body>
+</html>
