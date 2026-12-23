@@ -1,0 +1,39 @@
+@model CustomerForm
+@{
+    ViewData["Title"] = "לקוח חדש";
+}
+
+@section Styles {
+    <partial name="_Styles" />
+}
+
+<div class="cs-page cs-narrow">
+    <a asp-action="Index" class="cs-back">חזרה לכל הלקוחות</a>
+    <h1>לקוח חדש</h1>
+
+    @if (Model.Existing != null)
+    {
+        <div class="cs-panel cs-notice" role="alert">
+            <p>הטלפון הזה כבר רשום אצל @Model.Existing.Name.</p>
+            <a asp-action="Details" asp-route-id="@Model.Existing.Id" class="cs-button">לכרטיס הלקוח</a>
+        </div>
+    }
+
+    <form asp-action="Create" method="post" class="cs-panel cs-form">
+        <div>
+            <label asp-for="Name">שם</label>
+            <input asp-for="Name" autocomplete="off" />
+            <span asp-validation-for="Name" class="cs-error"></span>
+        </div>
+        <div>
+            <label asp-for="Phone">טלפון</label>
+            <input asp-for="Phone" type="tel" dir="ltr" autocomplete="off" />
+            <span asp-validation-for="Phone" class="cs-error"></span>
+        </div>
+        <button type="submit" class="cs-button cs-button-main">שמירת הלקוח</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

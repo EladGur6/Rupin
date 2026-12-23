@@ -6,15 +6,318 @@
     margin: 0 auto;
 }
 
+.cs-narrow {
+    max-width: 600px;
+}
+
 .cs-page h1 {
     font-size: 26px;
     color: var(--primary);
-    margin: 0 0 16px;
+    margin: 0;
 }
 
-.cs-note {
+.cs-page h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.cs-page p {
+    margin: 0;
+}
+
+.cs-header,
+.cs-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cs-section-head {
+    margin: 32px 0 12px;
+}
+
+.cs-narrow h1 {
+    margin-bottom: 16px;
+}
+
+.cs-back {
+    display: inline-block;
+    padding: 8px 0;
+    margin-bottom: 8px;
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.cs-phone {
+    text-decoration: underline;
+}
+
+/* צבע כהה יותר מ---muted, כדי שטקסט קטן יהיה קריא על רקע בהיר */
+.cs-muted {
+    color: #626A5E;
+    font-size: 14px;
+}
+
+/* כפתורים */
+
+.cs-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.cs-button:hover {
+    background-color: var(--light-olive);
+}
+
+.cs-button-main {
+    background-color: var(--primary);
+    color: var(--cream);
+}
+
+.cs-button-main:hover {
+    background-color: var(--sidebar-active);
+}
+
+.cs-page a:focus-visible,
+.cs-page button:focus-visible,
+.cs-page input:focus-visible,
+.cs-page textarea:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* חיפוש */
+
+.cs-search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.cs-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.cs-page input:not([type="radio"]),
+.cs-page textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* רשימות ולוחות */
+
+.cs-panel,
+.cs-list {
     background-color: var(--cream);
     border-radius: 12px;
-    padding: 16px;
-    color: var(--text);
+}
+
+.cs-panel {
+    padding: 20px;
+}
+
+.cs-empty,
+.cs-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cs-notice {
+    background-color: var(--light-caramel);
+    margin-bottom: 16px;
+}
+
+.cs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 20px;
+}
+
+.cs-row {
+    display: grid;
+    grid-template-columns: 170px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+}
+
+.cs-row + .cs-row {
+    border-top: 1px solid var(--light-olive);
+}
+
+.cs-row-name,
+.cs-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cs-row-name a {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.cs-row-name bdi {
+    text-align: right;
+}
+
+.cs-row-score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-row-score strong {
+    min-width: 28px;
+    font-size: 18px;
+}
+
+/* המלצה: תמיד גם במילים ולא רק בצבע */
+
+.cs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.cs-good {
+    background-color: #DDE8D0;
+    color: #2F4A22;
+}
+
+.cs-caution {
+    background-color: #F6E3BF;
+    color: #5F4100;
+}
+
+.cs-bad {
+    background-color: #F3D5CF;
+    color: #7A2114;
+}
+
+.cs-unknown {
+    background-color: var(--light-blue);
+    color: #2B4757;
+}
+
+.cs-sample {
+    justify-self: start;
+    padding: 4px 10px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* כרטיס לקוח */
+
+.cs-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+}
+
+.cs-score strong {
+    font-size: 56px;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cs-result-text {
+    display: grid;
+    gap: 10px;
+    flex: 1 1 240px;
+}
+
+.cs-reasons {
+    margin: 0;
+    padding-inline-start: 20px;
+}
+
+/* טפסים */
+
+.cs-form {
+    display: grid;
+    gap: 20px;
+}
+
+.cs-form label,
+.cs-form legend {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.cs-form .cs-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    margin-inline-end: 28px;
+    font-weight: normal;
+}
+
+.cs-choice input {
+    width: 20px;
+    height: 20px;
+}
+
+.cs-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 16px;
+}
+
+.cs-error {
+    display: block;
+    margin-top: 6px;
+    color: #9B2C1C;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .cs-row,
+    .cs-pair {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cs-panel {
+        padding: 16px;
+    }
+
+    .cs-list {
+        padding: 0 16px;
+    }
 }

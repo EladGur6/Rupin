@@ -1,0 +1,11 @@
+@model Recommendation
+@{
+    var (text, css, icon) = Model switch
+    {
+        Recommendation.Work => ("לעבוד עם הלקוח", "cs-good", "fa-circle-check"),
+        Recommendation.WorkWithCaution => ("לעבוד בזהירות", "cs-caution", "fa-triangle-exclamation"),
+        Recommendation.Decline => ("לוותר", "cs-bad", "fa-circle-xmark"),
+        _ => ("אין מספיק מידע", "cs-unknown", "fa-circle-question")
+    };
+}
+<span class="cs-badge @css"><i class="fa-solid @icon" aria-hidden="true"></i>@text</span>

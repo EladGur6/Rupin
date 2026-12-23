@@ -1,0 +1,148 @@
+@model CustomerCardView
+@{
+    ViewData["Title"] = Model.Customer.Name;
+    var score = Model.Score;
+}
+
+@section Styles {
+    <partial name="_Styles" />
+}
+
+<div class="cs-page">
+    <a asp-action="Index" class="cs-back">חזרה לכל הלקוחות</a>
+
+    <header class="cs-header">
+        <div>
+            <h1>@Model.Customer.Name</h1>
+            <a href="tel:@Model.Customer.Phone" class="cs-phone"><bdi dir="ltr">@Model.Customer.Phone</bdi></a>
+        </div>
+        <form asp-action="Check" asp-route-id="@Model.Customer.Id" method="post">
+            <button type="submit" class="cs-button cs-button-main">בדוק דירוג</button>
+        </form>
+    </header>
+
+    <section class="cs-panel cs-result" aria-label="הדירוג">
+        @if (score == null)
+        {
+            <p>הלקוח עוד לא נבדק. לחיצה על "בדוק דירוג" תחשב את הציון.</p>
+        }
+        else
+        {
+            if (score.Score != null)
+            {
+                <p class="cs-score"><strong>@score.Score.Value.ToString("0.0")</strong> מתוך 5</p>
+            }
+            <div class="cs-result-text">
+                <p>
+                    <partial name="_Recommendation" model="score.Recommendation" />
+                    @if (score.IsPartial)
+                    {
+                        <span class="cs-muted">מידע חלקי</span>
+                    }
+                </p>
+                @if (score.Reasons.Count > 0)
+                {
+                    <ul class="cs-reasons">
+                        @foreach (var reason in score.Reasons)
+                        {
+                            <li>@reason</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>אין עבודות עם משוב ואין ביקורות על הלקוח הזה.</p>
+                }
+                <p class="cs-muted">חושב ב-@score.CalculatedAt.ToString("dd.MM.yyyy, HH:mm"). ההחלטה הסופית שלך.</p>
+            </div>
+        }
+    </section>
+
+    <section>
+        <div class="cs-section-head">
+            <h2>עבודות</h2>
+            <a asp-action="Feedback" asp-route-customerId="@Model.Customer.Id" class="cs-button">הוספת עבודה ומשוב</a>
+        </div>
+        @if (Model.Jobs.Count == 0)
+        {
+            <p class="cs-panel cs-muted">עוד לא רשומות עבודות ללקוח הזה.</p>
+        }
+        else
+        {
+            <ul class="cs-list">
+                @foreach (var job in Model.Jobs)
+                {
+                    <li class="cs-row">
+                        <div class="cs-row-name">
+                            <strong>@job.Date.ToString("dd.MM.yyyy")</strong>
+                            @if (job.Amount != null)
+                            {
+                                <span>@job.Amount.Value.ToString("#,0.##") ₪</span>
+                            }
+                        </div>
+                        <div class="cs-row-text">
+                            @if (job.Status == JobStatus.Cancelled)
+                            {
+                                <span class="cs-muted">בוטלה, לא נכנסת לציון</span>
+                            }
+                            else if (job.Feedback == null)
+                            {
+                                <span class="cs-muted">מחכה למשוב</span>
+                            }
+                            else
+                            {
+                                <span>
+                                    @(job.Feedback.PaidOnTime ? "שולם בזמן" : "לא שולם בזמן"),
+                                    @(job.Feedback.KeptSchedule ? "עמד בלוח הזמנים" : "לא עמד בלוח הזמנים"),
+                                    שינויים:&nbsp;@job.Feedback.ChangesCount,
+                                    תלונות לא מוצדקות:&nbsp;@job.Feedback.UnjustifiedComplaints
+                                </span>
+                                @if (!string.IsNullOrWhiteSpace(job.Feedback.Note))
+                                {
+                                    <span class="cs-muted">@job.Feedback.Note</span>
+                                }
+                            }
+                        </div>
+                        @if (job.Status != JobStatus.Cancelled)
+                        {
+                            <a asp-action="Feedback" asp-route-customerId="@Model.Customer.Id" asp-route-jobId="@job.Id"
+                               class="cs-button">@(job.Feedback == null ? "מילוי משוב" : "תיקון משוב")</a>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section>
+        <div class="cs-section-head">
+            <h2>ביקורות שהלקוח כתב ברשת</h2>
+        </div>
+        @if (Model.Reviews.Count == 0)
+        {
+            <p class="cs-panel cs-muted">לא נמצאו ביקורות.</p>
+        }
+        else
+        {
+            <ul class="cs-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <li class="cs-row">
+                        <div class="cs-row-name">
+                            <strong>@review.Source</strong>
+                            <span>@review.Date.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <div class="cs-row-text">
+                            <span>@review.Content</span>
+                            <span class="cs-muted">הוגנות: @review.FairnessScore מתוך 5</span>
+                        </div>
+                        @if (review.IsSample)
+                        {
+                            <span class="cs-sample">נתוני דוגמה</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</div>

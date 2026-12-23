@@ -43,9 +43,17 @@ dotnet test Team9.Tests
 | קבלת בקשות מהדפדפן (Controller) | `Alonchik/Controllers/ClientScoreController.cs` |
 | מסכים | `Alonchik/Views/ClientScore/` |
 | עיצוב | `Alonchik/wwwroot/css/client-score.css` |
-| מבנה הנתונים (בשלב 3) | `Alonchik/Models/ClientScore/` |
-| חישוב הציון (בשלב 3) | `Alonchik/Services/ClientScore/` |
+| מבנה הנתונים והטפסים | `Alonchik/Models/ClientScore/` |
+| חישוב הציון, נתונים לדוגמה ושמירה | `Alonchik/Services/ClientScore/` |
 | בדיקות | `Team9.Tests/` |
+
+## מה חשוב לדעת על הנתונים
+
+- כל הלקוחות והביקורות מומצאים. הם נמצאים ב-`SampleData.cs`.
+- הנתונים נשמרים בזיכרון בלבד, ולכן מה שמוסיפים באתר נמחק כשעוצרים אותו. הקובץ היחיד שצריך להחליף כשמתחברים לבסיס הנתונים הוא `ClientScoreStore.cs`.
+- כללי הניקוד נמצאים ב-`ScoreCalculator.cs`, והסיבות שמוצגות ב-`ScoreReasons.cs`.
+
+תסריט הדגמה: [demo.md](demo.md)
 
 ## כללי עבודה
 

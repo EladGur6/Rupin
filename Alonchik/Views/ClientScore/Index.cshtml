@@ -1,14 +1,64 @@
+@model CustomerListView
 @{
     ViewData["Title"] = "דירוג לקוחות";
 }
 
 @section Styles {
-    <link rel="stylesheet"
-          href="~/css/client-score.css"
-          asp-append-version="true" />
+    <partial name="_Styles" />
 }
 
-<section class="cs-page">
-    <h1>דירוג לקוחות</h1>
-    <p class="cs-note">המסך בבנייה. כאן יופיעו החיפוש ורשימת הלקוחות.</p>
-</section>
+<div class="cs-page">
+    <header class="cs-header">
+        <h1>דירוג לקוחות</h1>
+        <a asp-action="Create" class="cs-button cs-button-main">לקוח חדש</a>
+    </header>
+
+    <form asp-action="Index" method="get" class="cs-search" role="search">
+        <label for="query" class="visually-hidden">חיפוש לקוח</label>
+        <input id="query" name="query" type="search" value="@Model.Query" placeholder="חיפוש לפי שם או טלפון" />
+        <button type="submit" class="cs-button">חיפוש</button>
+    </form>
+
+    @if (Model.Rows.Count == 0)
+    {
+        <div class="cs-panel cs-empty">
+            <p>לא נמצא לקוח שמתאים ל-"@Model.Query".</p>
+            <a asp-action="Create" class="cs-button cs-button-main">הוספת לקוח חדש</a>
+        </div>
+    }
+    else
+    {
+        <ul class="cs-list">
+            @foreach (var row in Model.Rows)
+            {
+                <li class="cs-row">
+                    <div class="cs-row-name">
+                        <a asp-action="Details" asp-route-id="@row.Customer.Id">@row.Customer.Name</a>
+                        <bdi dir="ltr">@row.Customer.Phone</bdi>
+                    </div>
+                    <div class="cs-row-score">
+                        @if (row.Score == null)
+                        {
+                            <span class="cs-muted">עוד לא נבדק</span>
+                        }
+                        else
+                        {
+                            if (row.Score.Score != null)
+                            {
+                                <strong>@row.Score.Score.Value.ToString("0.0")</strong>
+                            }
+                            <partial name="_Recommendation" model="row.Score.Recommendation" />
+                            if (row.Score.IsPartial)
+                            {
+                                <span class="cs-muted">מידע חלקי</span>
+                            }
+                        }
+                    </div>
+                    <form asp-action="Check" asp-route-id="@row.Customer.Id" method="post">
+                        <button type="submit" class="cs-button" aria-label="בדוק דירוג של @row.Customer.Name">בדוק דירוג</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</div>
