@@ -1,0 +1,20 @@
+/* דירוג לקוח (צוות 9). כל מחלקה מתחילה ב-cs- כדי לא להשפיע על מסכים אחרים.
+   הצבעים מגיעים מהמשתנים המשותפים ב-site.css. */
+
+.cs-page {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.cs-page h1 {
+    font-size: 26px;
+    color: var(--primary);
+    margin: 0 0 16px;
+}
+
+.cs-note {
+    background-color: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--text);
+}
