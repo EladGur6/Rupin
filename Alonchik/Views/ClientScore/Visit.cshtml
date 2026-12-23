@@ -1,6 +1,10 @@
 @model VisitForm
 @{
     ViewData["Title"] = "סיכום ביקור";
+
+    // בלי ההודעות האלה הדפדפן מציג שגיאות באנגלית.
+    var numberRange = "המספר צריך להיות בין 0 ל-100";
+    var wholeNumber = "צריך למלא מספר שלם";
 }
 
 @section Styles {
@@ -31,7 +35,8 @@
             </div>
             <div>
                 <label asp-for="Date">תאריך הביקור</label>
-                <input asp-for="Date" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <input asp-for="Date" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       data-msg-max="אפשר לסכם רק ביקור שכבר היה" />
                 <span asp-validation-for="Date" class="cs-error"></span>
             </div>
         </div>
@@ -55,12 +60,16 @@
         <div class="cs-pair">
             <div>
                 <label asp-for="ChangesCount">כמה שינויים ביקש?</label>
-                <input asp-for="ChangesCount" type="number" min="0" max="100" inputmode="numeric" />
+                <input asp-for="ChangesCount" type="number" min="0" max="100" step="1" inputmode="numeric"
+                       data-msg-min="@numberRange" data-msg-max="@numberRange"
+                       data-msg-step="@wholeNumber" data-msg-number="@wholeNumber" />
                 <span asp-validation-for="ChangesCount" class="cs-error"></span>
             </div>
             <div>
                 <label asp-for="UnjustifiedComplaints">כמה תלונות לא מוצדקות?</label>
-                <input asp-for="UnjustifiedComplaints" type="number" min="0" max="100" inputmode="numeric" />
+                <input asp-for="UnjustifiedComplaints" type="number" min="0" max="100" step="1" inputmode="numeric"
+                       data-msg-min="@numberRange" data-msg-max="@numberRange"
+                       data-msg-step="@wholeNumber" data-msg-number="@wholeNumber" />
                 <span asp-validation-for="UnjustifiedComplaints" class="cs-error"></span>
             </div>
         </div>
